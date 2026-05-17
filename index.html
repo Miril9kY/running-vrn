@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Беговой Воронеж</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Боковое меню (бургер) -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="side-menu" id="sideMenu">
+    <button class="menu-close" id="menuClose">✕</button>
+    <h3>Меню</h3>
+    <nav class="side-nav">
+        <button class="side-nav-link" data-tab="home">Главная</button>
+        <button class="side-nav-link" data-tab="calendar">Календарь</button>
+        <button class="side-nav-link" data-tab="fiveverst">5 вёрст</button>
+        <button class="side-nav-link" data-tab="events">Все забеги</button>
+        <button class="side-nav-link" data-tab="tips">Советы</button>
+    </nav>
+</div>
+
+<button class="menu-burger" id="menuBurger">☰</button>
+
+<!-- Главная страница -->
+<div class="tab-content active" id="tab-home">
+    <header>
+        <div class="container">
+            <h1>Беговой <span class="accent">Воронеж</span></h1>
+            <p>Все беговые мероприятия города в одном месте</p>
+            <img src="images/main-shoes.jpg" alt="Бег в Воронеже" class="main-image">
+        </div>
+    </header>
+    <main>
+        <section class="upcoming">
+            <div class="container">
+                <h2>Ближайшие старты</h2>
+                <div id="upcoming-events" class="events-grid">
+                    <div class="loading">Загрузка...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Календарь -->
+<div class="tab-content" id="tab-calendar">
+    <section class="calendar-section">
+        <div class="container">
+            <h2>Календарь мероприятий</h2>
+            <div class="calendar-wrapper">
+                <div class="calendar-controls">
+                    <button class="calendar-nav" id="prevMonth">←</button>
+                    <h3 id="currentMonthYear" class="calendar-month-year"></h3>
+                    <button class="calendar-nav" id="nextMonth">→</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            <div id="selected-day-events" class="selected-day-events" style="display: none;">
+                <h4>События на <span id="selectedDateLabel"></span></h4>
+                <div id="day-events-list"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 5 вёрст -->
+<div class="tab-content" id="tab-fiveverst">
+    <section class="fiveverst-page">
+        <div class="container">
+            <h2>5 вёрст в Воронеже</h2>
+            <p class="fiveverst-subtitle">Еженедельный бесплатный забег на 5 километров</p>
+            
+            <div class="fiveverst-block">
+                <h3>Как участвовать</h3>
+                <p>Зарегистрируйтесь на официальном сайте 5verst.ru. После регистрации вы получите персональный QR-код. В день забега приходите к 8:45. В это время проходят разминка и инструктаж для новичков (маршрут, правила). Старт в 9:00. После финиша волонтёр сканирует ваш QR-код. На указанную почту придут результаты: время и темп.</p>
+            </div>
+
+            <div class="fiveverst-block">
+                <h3>Статистика и прогресс</h3>
+                <p>На сайте проекта вы можете отслеживать количество своих финишей и волонтёрств. Доступна статистика: сколько раз вы пришли на забег, сколько раз помогали как волонтёр. Вы также можете видеть свой личный рекорд (лучшее время на дистанции).</p>
+            </div>
+
+            <div class="fiveverst-block">
+                <h3>Подарки за регулярное участие</h3>
+                <p>За достижение определённого количества финишей участники получают небольшие памятные подарки . Количество финишей накапливается.</p>
+            </div>
+
+            <div class="fiveverst-block">
+                <h3>Волонтёрство</h3>
+                <p>Каждый желающий может записаться в волонтёры. Роли разные: сканирование QR-кодов, замыкающие (чтобы никто не бежал последним), проведение разминки, разметка трассы, сортировка карточек с результатами.</p>
+            </div>
+
+            <div class="fiveverst-block">
+                <h3>Атмосфера</h3>
+                <p>На забеге всегда есть замыкающие — вы никогда не останетесь одни. Если устали, можно перейти на шаг — это нормально, никто не ругает. После финиша участники по желанию приносят угощения. Это создаёт дружелюбную, семейную атмосферу.</p>
+            </div>
+
+            <div class="stations" id="stations"></div>
+        </div>
+    </section>
+</div>
+
+<!-- Все забеги -->
+<div class="tab-content" id="tab-events">
+    <section class="all-events">
+        <div class="container">
+            <h2>Все мероприятия</h2>
+            <div id="all-events" class="events-grid">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Советы -->
+<div class="tab-content" id="tab-tips">
+    <section class="tips">
+        <div class="container">
+            <h2>Советы для бегунов</h2>
+            <div class="tips-grid" id="tips-grid">
+                <!-- Советы добавляются через JavaScript -->
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>Беговой Воронеж</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
